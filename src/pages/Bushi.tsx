@@ -7,10 +7,22 @@ export function Bushi() {
         部誌
       </h1>
 
-      <p className="text-ink-700 leading-relaxed mb-8">
-        全体の部誌の閲覧は<span className="font-medium text-blue-600">こちら</span>！クリックするとPDFのページに移ります。
-        章立ては以下の通りです。
-      </p>
+      <a
+        href="/bushi/book.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mb-8 flex items-center justify-between gap-4 rounded-lg border border-blue-200 bg-blue-50 px-5 py-4 text-blue-800 hover:border-blue-400 hover:bg-blue-100 hover:no-underline"
+      >
+        <span>
+          <span className="block font-bold">部誌をPDFで読む</span>
+          <span className="mt-1 block text-sm text-blue-700">全ページを新しいタブで開きます</span>
+        </span>
+        <span className="shrink-0 rounded border border-blue-300 bg-white px-3 py-1.5 text-sm font-medium">
+          PDFを開く
+        </span>
+      </a>
+
+      <p className="mb-6 text-ink-700">章立ては以下の通りです。</p>
 
       <div className="space-y-6">
         {bushiArticles.map((article) => (

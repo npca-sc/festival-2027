@@ -9,6 +9,7 @@ import { Event } from '@/pages/Event';
 import { Navigation } from '@/pages/Navigation';
 import { Bushi } from '@/pages/Bushi';
 import { ProjectDetail } from '@/pages/ProjectDetail';
+import { NotFound } from '@/pages/NotFound';
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
               <Route path="/event" element={<Event />} />
               <Route path="/navigation" element={<Navigation />} />
               <Route path="/bushi" element={<Bushi />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </PageTransition>
           <Footer />

@@ -3,10 +3,6 @@ export type Project = {
   slug: string;
   title: string;
   description: string;
-  category: string;
-  techStack: string[];
-  imageUrl: string | null;
-  featured: boolean;
   sortOrder: number;
   longDescription?: string;
   features?: string[];
@@ -42,11 +38,6 @@ export const projects: Project[] = [
     title: 'ゲーム',
     description:
       '部員が作成したゲームを実際に遊ぶことができます！誰でも遊ぶことができます。',
-    category: 'ゲーム',
-    techStack: [],
-    imageUrl:
-      'https://images.pexels.com/photos/39046606/pexels-photo-39046606.jpeg?auto=compress&cs=tinysrgb&w=800',
-    featured: true,
     sortOrder: 1,
     longDescription:
       '部員がプログラミングで作成したオリジナルゲームを実際に遊ぶことができる展示です。ジャンルも多岐にわたり、誰でも自由に挑戦できます。ハイスコアを狙ったり、友達と対戦したりと、思い思いの遊び方でお楽しみください。',
@@ -63,11 +54,6 @@ export const projects: Project[] = [
     title: 'VR体験',
     description:
       'VRと現実の動きを微妙にずらすことで、錯覚のような体験ができます。（13歳以上限定）',
-    category: 'VR',
-    techStack: [],
-    imageUrl:
-      'https://images.pexels.com/photos/36812934/pexels-photo-36812934.jpeg?auto=compress&cs=tinysrgb&w=800',
-    featured: true,
     sortOrder: 2,
     longDescription:
       'VR空間での動きと現実の動きを微妙にずらすことで、普段味わえないような錯覚を体験できる展示です。視覚と身体感覚のズレが生み出す不思議な感覚を、ぜひ自分の体で確かめてみてください。',
@@ -83,11 +69,6 @@ export const projects: Project[] = [
     title: 'パーツ展示',
     description:
       '部が保有しているパソコンのパーツと、そのパーツに関する解説が展示されています。',
-    category: 'ハードウェア',
-    techStack: [],
-    imageUrl:
-      'https://images.pexels.com/photos/28675583/pexels-photo-28675583.jpeg?auto=compress&cs=tinysrgb&w=800',
-    featured: false,
     sortOrder: 3,
     longDescription:
       'パソコン研究部が保有しているパソコンのパーツを実物として展示し、それぞれのパーツの役割や仕組みを分かりやすく解説しています。中身を普段見ることができないパーツにも触れられる、パソコンの仕組みを学べる展示です。',
@@ -103,11 +84,6 @@ export const projects: Project[] = [
     title: '3D投影',
     description:
       'アクリル板を使って、何もない空間に存在しているように見ることができます。',
-    category: '技術',
-    techStack: [],
-    imageUrl:
-      'https://images.pexels.com/photos/28901526/pexels-photo-28901526.jpeg?auto=compress&cs=tinysrgb&w=800',
-    featured: true,
     sortOrder: 4,
     longDescription:
       'アクリル板と投影技術を組み合わせることで、何もない空間に映像が浮かんでいるように見せる3D投影の展示です。裸眼で立体的な映像を楽しめる不思議な体験を提供します。',
@@ -123,11 +99,6 @@ export const projects: Project[] = [
     title: 'パソコンクイズ',
     description:
       'パソコンに関する4択クイズを紙にて配布します。レベル1〜3があり、一定数以上解けた方には景品あり！',
-    category: 'クイズ',
-    techStack: [],
-    imageUrl:
-      'https://images.pexels.com/photos/6684209/pexels-photo-6684209.jpeg?auto=compress&cs=tinysrgb&w=800',
-    featured: false,
     sortOrder: 5,
     longDescription:
       'パソコンに関する4択クイズを紙にて配布する展示です。レベル1、2、3の3段階の難易度が用意されており、一定数以上正解した方には景品をお渡しします。パソコンの知識を楽しみながら試せる、誰でも参加できる企画です。',

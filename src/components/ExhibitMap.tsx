@@ -19,14 +19,6 @@ type FacilitySpot = MapRect & {
   kind: 'reception' | 'exit' | 'board';
 };
 
-const categoryColors: Record<string, string> = {
-  'ゲーム': '#e74c3c',
-  'VR': '#27ae60',
-  'ハードウェア': '#3498db',
-  '技術': '#f39c12',
-  'クイズ': '#9b59b6',
-};
-
 const exhibitSpots: ExhibitSpot[] = [
   { id: 'spot-1', projectId: '1', x: 40, y: 8, w: 50, h: 20 },
   { id: 'spot-2', projectId: '2', x: 7, y: 8, w: 20, h: 20 },
@@ -98,7 +90,6 @@ export function ExhibitMap() {
           {exhibitSpots.map((spot) => {
             const project = projects.find((p) => p.id === spot.projectId);
             if (!project) return null;
-            const color = categoryColors[project.category] || '#95a5a6';
             const isHovered = hovered === spot.projectId;
             return (
               <Link
@@ -110,7 +101,7 @@ export function ExhibitMap() {
                   top: `${spot.y}%`,
                   width: `${spot.w}%`,
                   height: `${spot.h}%`,
-                  backgroundColor: color,
+                  backgroundColor: '#3498db',
                   opacity: isHovered ? 0.95 : 0.55,
                   transform: isHovered ? 'scale(1.03)' : 'scale(1)',
                 }}
@@ -144,7 +135,7 @@ export function ExhibitMap() {
                 }}
               >
                 <div className="font-bold">{project.title}</div>
-                <div className="text-xs text-ink-300 mt-0.5">{project.category} — クリックで詳細</div>
+                <div className="text-xs text-ink-300 mt-0.5">クリックで詳細</div>
               </div>
             );
           }
@@ -154,16 +145,6 @@ export function ExhibitMap() {
 
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-4 mt-4 text-xs text-ink-600">
-        {Object.entries(categoryColors).map(([cat, color]) => (
-          <div key={cat} className="flex items-center gap-1.5">
-            <span
-              className="inline-block w-3 h-3 rounded"
-              style={{ backgroundColor: color }}
-            />
-            {cat}
-          </div>
-        ))}
-        <span className="text-ink-300">|</span>
         {Object.entries(facilityStyles).map(([kind, style]) => (
           <div key={kind} className="flex items-center gap-1.5">
             <span

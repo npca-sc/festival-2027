@@ -28,7 +28,7 @@ export function ProjectDetail() {
   }
 
   const related = projects
-    .filter((p) => p.category === project.category && p.id !== project.id)
+    .filter((p) => p.id !== project.id)
     .slice(0, 3);
 
   return (
@@ -43,12 +43,6 @@ export function ProjectDetail() {
 
       <div className="flex items-center gap-2 mb-2">
         <span className="text-xs font-mono text-ink-400">No. {project.sortOrder}</span>
-        <span className="text-xs text-ink-500 bg-ink-100 px-2 py-0.5 rounded">
-          {project.category}
-        </span>
-        {project.featured && (
-          <span className="text-xs text-white bg-ink-800 px-2 py-0.5 rounded">注目</span>
-        )}
       </div>
 
       <h1 className="text-3xl font-bold text-ink-900 mb-6 border-b border-ink-200 pb-4">
@@ -83,24 +77,10 @@ export function ProjectDetail() {
         </section>
       )}
 
-      <section className="mb-8">
-        <h2 className="text-xl font-bold text-ink-900 mb-3">使用技術</h2>
-        <div className="flex flex-wrap gap-2">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="text-sm font-mono text-ink-600 bg-ink-50 border border-ink-200 px-2 py-1 rounded"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </section>
-
       {related.length > 0 && (
         <section>
           <h2 className="text-xl font-bold text-ink-900 mb-4 border-b border-ink-200 pb-2">
-            同じカテゴリの展示
+            その他の展示
           </h2>
           <div className="space-y-3">
             {related.map((p) => (
