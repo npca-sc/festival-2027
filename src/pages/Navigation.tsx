@@ -30,7 +30,8 @@ export function Navigation() {
         </p>
         <div className="border border-ink-200 rounded overflow-hidden">
           <img
-            src="public\Layout.png"
+            src="/Layout.png"
+            alt="灘校 地図"
             className="w-full"
             style={{ border: 0 }}
             loading="lazy"
