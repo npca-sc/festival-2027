@@ -1,14 +1,26 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Search } from 'lucide-react';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
   const navLinks = [
     { to: '/event', label: 'ステージ企画' },
     { to: '/navigation', label: '場所' },
     { to: '/exhibits', label: '展示' },
     { to: '/bushi', label: '部誌' },
   ];
+
+  const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = searchQuery.trim();
+    if (query) {
+      navigate(`/search?q=${encodeURIComponent(query)}`);
+      setIsMenuOpen(false);
+    }
+  };
 
   return (
     <>
@@ -72,6 +84,29 @@ export function Header() {
               </li>
             ))}
           </ul>
+
+          <form
+            role="search"
+            className="mt-3 flex w-full"
+            onSubmit={handleSearch}
+          >
+            <label htmlFor="site-search" className="sr-only">サイト内を検索</label>
+            <input
+              id="site-search"
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="サイト内を検索"
+              className="min-w-0 flex-1 rounded-l border border-ink-200 px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 rounded-r border border-l-0 border-ink-200 bg-ink-50 px-3 py-2 text-sm text-ink-700 hover:bg-ink-100"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              検索
+            </button>
+          </form>
         </nav>
       </header>
     </>

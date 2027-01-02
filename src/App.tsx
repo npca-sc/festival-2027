@@ -10,6 +10,8 @@ import { Navigation } from '@/pages/Navigation';
 import { Bushi } from '@/pages/Bushi';
 import { ProjectDetail } from '@/pages/ProjectDetail';
 import { NotFound } from '@/pages/NotFound';
+import { SearchResults } from '@/pages/SearchResults';
+import { SearchHighlight } from '@/components/SearchHighlight';
 
 function App() {
   return (
@@ -26,8 +28,10 @@ function App() {
               <Route path="/event" element={<Event />} />
               <Route path="/navigation" element={<Navigation />} />
               <Route path="/bushi" element={<Bushi />} />
+              <Route path="/search" element={<SearchResults />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <SearchHighlight />
           </PageTransition>
           <Footer />
         </div>

@@ -26,7 +26,7 @@ export function Bushi() {
 
       <div className="space-y-6">
         {bushiArticles.map((article) => (
-          <section key={article.id} className="pb-4 border-b border-ink-100">
+          <section key={article.id} id={`bushi-${article.id}`} className="pb-4 border-b border-ink-100">
             <h2 className="text-lg font-bold text-ink-900 mb-1">{article.title}</h2>
             <div className="text-sm text-ink-500 mb-2">
               writer: <span className="font-medium">{article.writer}</span>

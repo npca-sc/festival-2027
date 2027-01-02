@@ -13,7 +13,7 @@ export function Event() {
 
       <div className="space-y-10">
         {events.map((event) => (
-          <section key={event.id}>
+          <section key={event.id} id={`event-${event.id}`}>
             <h2 className="text-xl font-bold text-ink-900 mb-2">{event.title}</h2>
             <div className="text-sm text-ink-500 mb-3">
               {event.date} {event.time} ／ {event.location} ／ 担当: {event.grade}

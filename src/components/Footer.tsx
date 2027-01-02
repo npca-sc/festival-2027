@@ -11,7 +11,7 @@ export function Footer() {
             <a href="https://fest80.nada-sc.jp/">文化祭公式サイト</a>
           </div>
           <div className="text-ink-400 font-mono text-xs">
-            © 2026 灘校パソコン研究部
+            © 2027 灘校パソコン研究部
           </div>
         </div>
       </div>
